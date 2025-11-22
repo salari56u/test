@@ -1,0 +1,83 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+    id 'kotlin-kapt'
+}
+
+android {
+    namespace 'ir.dunijet.dunifoodsimple'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "ir.dunijet.dunifoodsimple"
+        minSdk 24
+        targetSdk 35
+        versionCode 1
+        versionName "1.0"
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        vectorDrawables.useSupportLibrary = true
+    }
+
+    buildFeatures {
+        viewBinding true
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+}
+
+
+ext {
+    room_version = "2.6.1"
+    lifecycle_version = "2.7.0" // به نسخه پایدار به‌روز شد
+    glide_version = "4.16.0"
+    appcompat_version = "1.7.0" // به نسخه جدید به‌روز شد
+    material_version = "1.12.0"
+    constraintlayout_version = "2.1.4"
+    core_ktx_version = "1.13.1"
+    activity_ktx_version = "1.9.0"
+    coordinatorlayout_version = "1.2.0"
+    viewpager2_version = "1.1.0" // اضافه شد
+}
+
+dependencies {
+
+    implementation "androidx.core:core-ktx:$core_ktx_version"
+    implementation "androidx.appcompat:appcompat:$appcompat_version"
+    implementation "com.google.android.material:material:$material_version"
+    implementation "androidx.constraintlayout:constraintlayout:$constraintlayout_version"
+    implementation "androidx.activity:activity-ktx:$activity_ktx_version"
+    implementation "androidx.lifecycle:lifecycle-runtime-ktx:$lifecycle_version"
+    implementation "androidx.lifecycle:lifecycle-livedata-ktx:$lifecycle_version"
+    implementation "androidx.coordinatorlayout:coordinatorlayout:$coordinatorlayout_version"
+    implementation 'de.hdodenhof:circleimageview:3.1.0'
+
+    implementation "com.github.bumptech.glide:glide:$glide_version"
+    implementation 'androidx.activity:activity:1.10.1'
+    kapt "com.github.bumptech.glide:compiler:$glide_version"
+    implementation 'jp.wasabeef:glide-transformations:4.3.0'
+
+    implementation "androidx.room:room-runtime:$room_version"
+    kapt "androidx.room:room-compiler:$room_version"
+    implementation "androidx.room:room-ktx:$room_version"
+    // وابستگی تکراری و قدیمی به material حذف شد
+    implementation "androidx.viewpager2:viewpager2:$viewpager2_version" // به نسخه جدید به‌روز شد
+
+    testImplementation 'junit:junit:4.13.2'
+    androidTestImplementation 'androidx.test.ext:junit:1.1.5'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.5.1'
+}
